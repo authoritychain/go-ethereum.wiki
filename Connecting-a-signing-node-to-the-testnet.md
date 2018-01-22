@@ -14,12 +14,18 @@ initialise once
 
 `geth --datadir=~/.ethereum/authchaintestnet --verbosity=4 init /tmp/authchaintestnet.json`
 
-download the static-nodes.json file
+The testnet has a single bootnode at the following enode address: enode://7baac199a0a399d8f9a507de5e73aebc13ce015ea9fbd1f110ec6130fe76f46251c37f8195bd04b3e92302398a4d6478e843ab591950011a6595983ec4df59b3@139.59.81.29:30301
 
-`curl -o ~/.ethereum/authchaintestnet/geth/static-nodes.json https://gist.githubusercontent.com/maxcamirand/ff04f546a3a5c994648cd83370b2c867/raw/0dd4f0a0396ede550f7ab9f4abac612475b24880/static-nodes.json`
+This bootnode serves as a type of phone book for the nodes, to get initial information about each other.
 
-`geth --datadir=~/.ethereum/authchaintestnet --networkid=43766 --verbosity=4 --nodiscover --mine --unlock YOUR-PUBLIC-ADDRESS console`
+Now, fire up your node.
 
-you will be asked for your password. If you don't want to do this every time, put your password in a file, and use the following flag
+`geth --datadir=~/.ethereum/authchaintestnet --identity="YOUR-NAME" --networkid=43766 --verbosity=3 --mine --unlock YOUR-PUBLIC-ADDRESS --bootnodes="enode://7baac199a0a399d8f9a507de5e73aebc13ce015ea9fbd1f110ec6130fe76f46251c37f8195bd04b3e92302398a4d6478e843ab591950011a6595983ec4df59b3@139.59.81.29:30301" console`
+
+You will be asked for your password. If you don't want to do this every time, put your password in a file, and use the following flag
 
 `--password PASSWORD-FILE-PATH`
+
+If you want to access your console in a separate process/terminal, use the following command to attach your console session:
+
+`geth attach ~/.ethereum/authchaintestnet/geth.ipc`
