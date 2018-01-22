@@ -6,6 +6,10 @@ address: 0xb40474571297fd05ac82fd2994f45c977f3ca77a
 
 ### Will:
 
+enode://9b42c5edbfa8f9a8de96ad613dfead8828ab87b0065e296b7f941d5e6a88307ad7d6297d2ba7e5a1a99b19e5e3d0aa4cf419a1f5c86bd0c262f289a3d4ca8d06@207.154.249.54:30303
+
+address: 0x1a35c71c4c83e50095383eedd43d755dca0c9d9f
+
 ### Cyrus:
 
 ### Alex:
