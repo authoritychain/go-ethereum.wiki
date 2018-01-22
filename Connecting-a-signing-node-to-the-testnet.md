@@ -29,3 +29,7 @@ You will be asked for your password. If you don't want to do this every time, pu
 If you want to access your console in a separate process/terminal, use the following command to attach your console session:
 
 `geth attach ~/.ethereum/authchaintestnet/geth.ipc`
+
+If you want Geth to keep running even if you close your SSH connection, you'll want to run it inside `tmux` or `screen` (eventually we'll set it up to run as a service). To use `screen`:
+
+Type `screen`, which will open a detachable terminal. You can then start Geth from inside this "screen" session. Then, to detach it, type `control-A` then `d` to return to your original terminal session, with Geth now running in the background session. To return to that screen session, use `screen -r`
