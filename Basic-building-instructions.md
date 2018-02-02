@@ -49,6 +49,9 @@ Read the environment variables into current session:
 `cd go-ethereum`
 `make geth`
 
+### Install binary
+
+`sudo mv build/bin/geth /usr/local/bin`
 
 
 
