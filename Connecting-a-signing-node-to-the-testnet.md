@@ -1,3 +1,7 @@
+create a new data directory
+
+`mkdir -p ~/.ethereum/authchaintestnet`
+
 make sure you have created an account.
 
 `geth --datadir=~/.ethereum/authchaintestnet account new`
