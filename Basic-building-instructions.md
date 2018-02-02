@@ -1,25 +1,54 @@
-Clone the repo
+### Download the source
 
 `git clone https://github.com/authoritychain/go-ethereum`
 
-Pre-requisites
+### Pre-requisites
+
+Install the basic building dependencies
 
 `sudo apt-get install -y build-essential`
 
-The default Go package maybe out of date, so lets get the most recent one directly
+#### [Optional] Remove old version of golang
 
-```
-sudo add-apt-repository ppa:gophers/archive
-sudo apt-get update
-sudo apt-get install golang-1.9-go
-```
+If we have an incompatible version of Go, lets remove it first.
 
-Build it
+`sudo apt-get remove golang-go && sudo apt-get remove --auto-remove golang-go`
 
-```
-cd go-ethereum
-make geth
-```
+
+#### Install current version of golang
+
+The default Go package is probably out of date, so lets get the most recent one (1.9) directly
+
+Download it
+
+`curl -o /tmp/golang-recent.tar.gz https://dl.google.com/go/go1.9.3.linux-amd64.tar.gz`
+
+Extract to /usr/local
+
+`sudo tar -C /usr/local -xzf /tmp/golang-recent.tar.gz`
+
+
+#### Set GOPATH and PATH & Go workspace directory
+
+For Go to work properly, you need to set the following two environment variables:
+
+Setup a go folder
+
+`mkdir -p ~/go; echo "export GOPATH=$HOME/go" >> ~/.bashrc`
+
+Update your path
+
+`echo "export PATH=$PATH:$HOME/go/bin:/usr/local/go/bin" >> ~/.bashrc`
+
+Read the environment variables into current session:
+
+`source ~/.bashrc`
+
+### Build it
+
+`cd go-ethereum`
+`make geth`
+
 
 
 
